@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2F3338" />
+  <meta name="description" content="LocalKart — Belagavi Local Business Promotion, Stock Management & Market Analytics Portal (VTU 1BCP308 Community Project)" />
+  <title>LocalKart — Belagavi Local Business &amp; Stock Analytics Portal</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css?v=5" />
+  <!-- Optional web font enhancement; gracefully falls back to system/Nirmala UI offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body class="is-login-view">
+  <!-- Top Offline-First & Course Metadata Strip -->
+  <div class="status-strip no-print">
+    <div class="container status-strip-inner">
+      <div class="status-left">
+        <span class="status-dot" id="networkDot" aria-hidden="true"></span>
+        <span id="networkStatusText">Online • Local Sync Active</span>
+        <span class="status-badge-meta" id="courseMetaText">VTU 1BCP308 • Team 25 • Shindoli, Belagavi</span>
+      </div>
+      <div class="status-right">
+        <span id="offlineBadgeText">Offline-Ready • Saved Locally</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Primary Header -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <button type="button" class="brand" id="brandHomeBtn" aria-label="LocalKart Home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9.5L4.5 4h15L21 9.5" />
+            <path d="M3 9.5a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 3-1" />
+            <path d="M5 12.5V20h14v-7.5" />
+            <path d="M9.5 20v-5h5v5" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">LocalKart</span>
+          <span class="brand-sub" id="brandSubText">Belagavi Local Business &amp; Stock Portal</span>
+        </div>
+      </button>
+
+      <nav class="primary-nav" aria-label="Main Navigation">
+        <button type="button" class="nav-btn active" data-view="customer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6" />
+          </svg>
+          <span data-i18n="navCustomer">Customer Buy</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="explore">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <span data-i18n="navExplore">Explore Shops</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+            <path d="m3.3 7 8.7 5 8.7-5" />
+            <path d="M12 22V12" />
+          </svg>
+          <span data-i18n="navDashboard">Vendor Stock</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="insights">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18" />
+            <path d="m7 14 4-4 3 3 5-6" />
+          </svg>
+          <span data-i18n="navInsights">Survey &amp; Stack</span>
+        </button>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="kn">ಕನ್ನಡ</button>
+        </div>
+
+        <button type="button" class="a11y-btn" id="largeTextBtn" title="Toggle large font size for readability" aria-pressed="false">A+</button>
+
+        <button type="button" class="user-chip-btn" id="headerAuthBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span class="user-chip-label" id="headerAuthLabel">Owner Login</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dynamic Main View Container -->
+  <main class="container" id="mainContainer">
+    <section id="view-login" class="view-section login-stage-section" aria-label="LocalKart Welcome and Login"></section>
+    <section id="view-customer" class="view-section hidden" aria-label="Customer Dashboard and Purchasing"></section>
+    <section id="view-explore" class="view-section hidden" aria-label="Explore Local Businesses"></section>
+    <section id="view-dashboard" class="view-section hidden" aria-label="Business Owner Stock and Analytics Dashboard"></section>
+    <section id="view-insights" class="view-section hidden" aria-label="Stakeholder Survey Insights and Architecture Stack"></section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <div id="footerLeft">LocalKart — VTU 1BCP308 Community Project (Scheme 2025) • AMBIT Belagavi</div>
+      <div id="footerRight">Data persists offline in browser localStorage • No cloud lock-in</div>
+    </div>
+  </footer>
+
+  <!-- Modal Root -->
+  <div id="modalRoot" aria-live="polite"></div>
+
+  <!-- Toast Root -->
+  <div id="toastRoot" class="toast-container" aria-live="assertive"></div>
+
+  <!-- Classic scripts so double-clicking index.html works offline with zero CORS issues -->
+  <script src="i18n.js?v=5"></script>
+  <script src="data.js?v=5"></script>
+  <script src="store.js?v=5"></script>
+  <script src="app.js?v=5"></script>
+</body>
+</html>
